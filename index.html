@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr" data-theme="auto">
+<html lang="en" dir="ltr" x-data="appState" :data-theme="theme">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ultra-optimized, cross-browser web starter & learning template. Built for high performance, accessibility, and extension store deployment.">
+    <meta name="description" content="Ultra-optimized, cross-browser web starter & learning template powered by Alpine.js. Built for high performance, attractive UI, and browser extension store deployment.">
     <meta name="theme-color" content="#3b82f6">
-    <title>WebLab Starter — Universal Browser Template</title>
+    <title>WebLab Starter — Alpine.js Universal Template</title>
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="stylesheet" href="css/styles.css">
-    <script src="js/main.js" defer></script>
+
+    <!-- Alpine.js Registration Script followed by Alpine CSP Engine -->
+    <script src="js/main.js"></script>
+    <script defer src="js/alpine-csp.min.js"></script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -25,109 +28,113 @@
                 <ul class="nav-list">
                     <li><a href="#features" class="nav-link">Features</a></li>
                     <li><a href="#topics" class="nav-link">Learning</a></li>
-                    <li><button id="open-modal-btn" class="nav-link nav-btn" aria-haspopup="dialog">Architecture</button></li>
+                    <li><button @click="openModal" class="nav-link nav-btn" aria-haspopup="dialog">Architecture</button></li>
                 </ul>
             </nav>
 
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme" type="button">
-                <span class="theme-icon sun-icon" aria-hidden="true">☀️</span>
-                <span class="theme-icon moon-icon" aria-hidden="true">🌙</span>
+            <button @click="toggleTheme" class="theme-toggle-btn" aria-label="Toggle dark/light theme" type="button">
+                <span x-show="isDark" class="theme-icon sun-icon" aria-hidden="true" x-cloak>☀️</span>
+                <span x-show="isLight" class="theme-icon moon-icon" aria-hidden="true" x-cloak>🌙</span>
             </button>
         </div>
     </header>
 
     <main id="main-content" class="main-content">
+        <!-- Hero Section -->
         <section class="hero-section" aria-labelledby="hero-title">
             <div class="container hero-container">
-                <span class="badge">Universal Web & Extension Template</span>
-                <h1 id="hero-title" class="hero-title">Fast, Accessible & Cross-Browser</h1>
+                <span class="badge">Powered by Alpine.js Reactive Engine</span>
+                <h1 id="hero-title" class="hero-title">Fast, Reactive & <span class="gradient-text">Cross-Browser</span></h1>
                 <p class="hero-subtitle">
-                    A lightweight boilerplate optimized for Chrome, Firefox, Safari, Edge, and Extension Popups. Designed for learning modern front-end standards.
+                    A lightweight boilerplate optimized for Chrome, Firefox, Safari, Edge, and Extension Popups. Designed for modern interactive web development.
                 </p>
                 <div class="hero-actions">
-                    <a href="#features" class="btn btn-primary">Get Started</a>
-                    <button class="btn btn-secondary" id="hero-modal-btn" aria-haspopup="dialog">View Architecture</button>
+                    <a href="#features" class="btn btn-primary">Explore Features</a>
+                    <button class="btn btn-secondary" @click="openModal" aria-haspopup="dialog">View Architecture</button>
                 </div>
             </div>
         </section>
 
+        <!-- Reactive Feature Filter Section -->
         <section id="features" class="features-section" aria-labelledby="features-title">
             <div class="container">
-                <h2 id="features-title" class="section-title">Core Features</h2>
+                <div class="section-header">
+                    <h2 id="features-title" class="section-title">Reactive Features</h2>
+                    <div class="search-box">
+                        <input type="text" x-model="searchQuery" placeholder="Search features..." class="search-input" aria-label="Search template features">
+                    </div>
+                </div>
+
                 <div class="grid grid-3">
-                    <article class="card feature-card">
-                        <div class="card-icon" aria-hidden="true">🌐</div>
-                        <h3 class="card-title">Cross-Browser Support</h3>
-                        <p class="card-body">100% compliant with standard DOM APIs for Chrome, Firefox, Safari, Edge, and Extension Popups.</p>
-                    </article>
+                    <template x-for="feature in filteredFeatures" :key="feature.id">
+                        <article class="card glass-card feature-card">
+                            <div class="card-icon" x-text="feature.icon" aria-hidden="true"></div>
+                            <h3 class="card-title" x-text="feature.title"></h3>
+                            <p class="card-body" x-text="feature.description"></p>
+                        </article>
+                    </template>
+                </div>
 
-                    <article class="card feature-card">
-                        <div class="card-icon" aria-hidden="true">⚡</div>
-                        <h3 class="card-title">Ultra Optimized</h3>
-                        <p class="card-body">Zero dependencies, native CSS custom properties, and instant parse/render speeds.</p>
-                    </article>
-
-                    <article class="card feature-card">
-                        <div class="card-icon" aria-hidden="true">♿</div>
-                        <h3 class="card-title">A11y Accessibility</h3>
-                        <p class="card-body">Full keyboard navigation, semantic HTML5 structure, and contrast-checked color palettes.</p>
-                    </article>
+                <div x-show="hasNoFeatures" class="no-results" x-cloak>
+                    <p>No matching features found for "<span x-text="searchQuery"></span>".</p>
                 </div>
             </div>
         </section>
 
+        <!-- Reactive Tabs Module -->
         <section id="topics" class="topics-section" aria-labelledby="topics-title">
             <div class="container">
-                <h2 id="topics-title" class="section-title">Learning Modules</h2>
-                <div class="tabs-wrapper" id="learning-tabs">
+                <h2 id="topics-title" class="section-title">Web Standards Modules</h2>
+                <div class="tabs-wrapper glass-card" id="learning-tabs">
                     <div class="tab-list" role="tablist" aria-label="Learning Categories">
-                        <button role="tab" aria-selected="true" aria-controls="tab-html" id="tab-btn-html" class="tab-btn active">HTML5 Semantics</button>
-                        <button role="tab" aria-selected="false" aria-controls="tab-css" id="tab-btn-css" class="tab-btn">CSS3 Layout</button>
-                        <button role="tab" aria-selected="false" aria-controls="tab-js" id="tab-btn-js" class="tab-btn">Vanilla JS</button>
+                        <button role="tab" :class="tabHtmlClass" @click="selectHtmlTab" id="tab-btn-html">HTML5 & A11y</button>
+                        <button role="tab" :class="tabCssClass" @click="selectCssTab" id="tab-btn-css">CSS3 & Theme</button>
+                        <button role="tab" :class="tabJsClass" @click="selectJsTab" id="tab-btn-js">Alpine.js Reactivity</button>
                     </div>
 
-                    <div id="tab-html" role="tabpanel" aria-labelledby="tab-btn-html" class="tab-panel active">
-                        <h3>Semantic Markup</h3>
-                        <p>Semantic tags improve accessibility, screen reader navigation, and SEO structure.</p>
+                    <div id="tab-html" x-show="isHtmlTab" role="tabpanel" class="tab-panel">
+                        <h3>Semantic HTML5 & Accessibility</h3>
+                        <p>Semantic structure improves screen reader compatibility, keyboard navigation, and extension store accessibility ratings.</p>
                     </div>
 
-                    <div id="tab-css" role="tabpanel" aria-labelledby="tab-btn-css" class="tab-panel hidden">
-                        <h3>Native CSS Custom Properties</h3>
-                        <p>Theme switching and responsive design without external preprocessors or heavy frameworks.</p>
+                    <div id="tab-css" x-show="isCssTab" role="tabpanel" class="tab-panel" x-cloak>
+                        <h3>Glassmorphic CSS3 Styling</h3>
+                        <p>Modern CSS custom properties, backdrop filters, and smooth color mode transition animations.</p>
                     </div>
 
-                    <div id="tab-js" role="tabpanel" aria-labelledby="tab-btn-js" class="tab-panel hidden">
-                        <h3>Modern DOM APIs</h3>
-                        <p>Efficient event handling and dual storage (`chrome.storage.local` with `localStorage` fallback).</p>
+                    <div id="tab-js" x-show="isJsTab" role="tabpanel" class="tab-panel" x-cloak>
+                        <h3>Alpine.js CSP Reactive Engine</h3>
+                        <p>Declarative reactive state management compliant with Manifest V3 strict extension security policies.</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <div class="modal-backdrop hidden" id="modal-backdrop" aria-hidden="true">
-        <div class="modal-dialog" role="dialog" aria-labelledby="modal-title" aria-modal="true" id="modal-dialog">
+    <!-- Reactive Modal Dialog -->
+    <div class="modal-backdrop" x-show="showModal" x-transition.opacity x-cloak aria-hidden="false">
+        <div class="modal-dialog glass-card" @click.away="closeModal" role="dialog" aria-labelledby="modal-title" aria-modal="true">
             <div class="modal-header">
                 <h2 id="modal-title" class="modal-title">Template Architecture</h2>
-                <button class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">&times;</button>
+                <button class="modal-close-btn" @click="closeModal" aria-label="Close modal">&times;</button>
             </div>
             <div class="modal-body">
                 <p>Designed for fast execution as both a web application and a Manifest V3 browser extension popup.</p>
                 <ul>
-                    <li><strong>HTML:</strong> Semantic & Accessible</li>
-                    <li><strong>CSS:</strong> Lightweight & Responsive</li>
-                    <li><strong>JS:</strong> Zero Dependencies & Async Storage Fallbacks</li>
+                    <li><strong>Reactivity:</strong> Powered by Alpine.js CSP engine</li>
+                    <li><strong>Styling:</strong> Glassmorphism & CSS Custom Variables</li>
+                    <li><strong>Storage:</strong> Dual persistent sync (`chrome.storage.local` with `localStorage` fallback)</li>
                 </ul>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" id="modal-cancel-btn">Close</button>
+                <button class="btn btn-secondary" @click="closeModal">Close</button>
             </div>
         </div>
     </div>
 
     <footer class="site-footer">
         <div class="container footer-container">
-            <p>&copy; <span id="current-year">2025</span> WebLab Starter. Open-source educational boilerplate.</p>
+            <p>&copy; <span x-text="currentYear"></span> WebLab Starter. Powered by Alpine.js.</p>
             <a href="#site-header" class="back-to-top" aria-label="Back to top">↑ Top</a>
         </div>
     </footer>

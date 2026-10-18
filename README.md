@@ -1,20 +1,17 @@
-# WebLab Starter — Universal Browser & Extension Boilerplate
+# WebLab Starter — Alpine.js Universal Browser & Extension Template
 
-A modern, ultra-optimized, zero-dependency starter template engineered for maximum performance, accessibility, and universal browser support.
-
-This template functions seamlessly both as a **standalone web application** and as a **Manifest V3 Browser Extension Popup** ready for publication across all major extension stores.
+A modern, attractive, reactive starter template powered by **Alpine.js (CSP Build)**. Designed for building high-performance web applications and **Manifest V3 Browser Extensions** for Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, and Extension Popups.
 
 ---
 
-## ⚡ Key Highlights
+## ⚡ Key Features
 
-- **Ultra-Fast & Minimal Footprint:** Zero external framework dependencies or heavy JavaScript runtime overhead.
-- **Universal Browser Compatibility:** Works out of the box in Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, and Extension Popups.
-- **Manifest V3 Extension Support:** Fully configured `manifest.json` with CSP compliance, local icon sets, and popup responsiveness.
-- **Dual Preference Persistence:** Uses `chrome.storage.local` in extension environments with automatic fallback to `localStorage` in web contexts.
-- **Light & Dark Theme Switcher:** Smooth theme switching supporting manual toggling and system preference auto-detection (`prefers-color-scheme`).
-- **Accessibility First (A11y):** W3C WCAG compliant with keyboard navigation, visible focus rings, ARIA roles, and skip navigation link.
-- **Educational Architecture:** Cleanly organized and commented HTML5, CSS3, and ES6+ JavaScript designed for learning modern web standards.
+- **Alpine.js Reactive Engine (CSP Build):** Declarative reactivity (`x-data`, `x-show`, `x-model`, `x-for`) using Alpine's CSP build without `eval()` or dynamic code evaluation, strictly complying with Manifest V3 policies.
+- **Glassmorphism Visual UI:** Beautiful CSS backdrop filters, glass cards, smooth color transitions, and responsive dark mode.
+- **Interactive Feature Search:** Real-time client-side search filter powered by Alpine computed properties.
+- **Universal Browser Support:** Fully compatible with Chrome, Firefox, Safari, Edge, and browser extension popup viewports.
+- **Dual Preference Persistence:** Synchronizes dark/light theme state with `chrome.storage.local` in extension mode and `localStorage` in web mode.
+- **Accessibility (A11y):** Keyboard navigable tabs, modal dialogs, `[x-cloak]` flicker prevention, visible focus indicators, and semantic markup.
 
 ---
 
@@ -22,29 +19,30 @@ This template functions seamlessly both as a **standalone web application** and 
 
 ```
 .
-├── manifest.json       # Manifest V3 extension configuration
-├── index.html          # Lightweight, accessible semantic HTML5 markup
+├── manifest.json          # Manifest V3 extension configuration
+├── index.html             # HTML5 document with Alpine.js reactive directives
 ├── css/
-│   └── styles.css      # CSS custom properties, grid/flex layouts, dark theme
+│   └── styles.css         # Glassmorphic UI styles, CSS variables, dark mode
 ├── js/
-│   └── main.js         # Zero-dependency vanilla JS with async storage fallback
-├── icons/              # Extension toolbar icons (16px, 48px, 128px)
+│   ├── alpine-csp.min.js  # Official Alpine.js CSP engine (No unsafe-eval)
+│   └── main.js            # Alpine appState component & theme storage sync
+├── icons/                 # Extension toolbar icons (16px, 48px, 128px)
 │   ├── icon16.png
 │   ├── icon48.png
 │   └── icon128.png
 ├── test/
-│   └── verify-template.js  # Automated verification suite
-└── README.md           # Documentation & store submission guide
+│   └── verify-template.js # Automated verification test suite
+└── README.md              # Project documentation & publishing guide
 ```
 
 ---
 
-## 🚀 Local Development & Web Usage
+## 🚀 Local Quickstart
 
-Simply serve or open `index.html` in any web browser. No build steps, transpilers, or `npm install` required!
+Open `index.html` directly in any web browser.
 
 ```bash
-# Run automated verification suite
+# Execute automated test suite
 node test/verify-template.js
 ```
 
@@ -53,24 +51,21 @@ node test/verify-template.js
 ## 🛒 Publishing to Browser Extension Stores
 
 ### 1. Google Chrome Web Store & Microsoft Edge Add-ons
-1. Zip the template directory (ensure `manifest.json`, `index.html`, `css/`, `js/`, and `icons/` are at the zip root).
-2. Go to the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) or [Edge Partner Center](https://partner.microsoft.com/dashboard/microsoftedge).
-3. Create a new item and upload the `.zip` file.
+1. Zip the repository contents (ensure `manifest.json`, `index.html`, `css/`, `js/`, and `icons/` are at the zip root).
+2. Upload the zip package to the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) or [Edge Partner Center](https://partner.microsoft.com/dashboard/microsoftedge).
 
 ### 2. Mozilla Firefox Add-ons (AMO)
-1. Zip the repository contents.
-2. Navigate to [Firefox Add-on Developer Hub](https://addons.mozilla.org/developers/).
-3. Submit your add-on package for automated review.
+1. Zip the template folder.
+2. Submit to the [Firefox Add-on Developer Hub](https://addons.mozilla.org/developers/).
 
 ### 3. Apple Safari (macOS & iOS)
-Use Apple's official `safari-web-extension-converter`:
+Convert to a native Xcode project using:
 ```bash
 xcrun safari-web-extension-converter /path/to/template-folder
 ```
-This generates a native Xcode wrapper project ready for submission on the Mac/iOS App Store.
 
 ---
 
 ## 📄 License
 
-Open-source and free to use under the MIT License.
+Open-source under the MIT License.
