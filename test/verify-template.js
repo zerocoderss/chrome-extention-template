@@ -52,13 +52,12 @@ assert(html.includes('role="dialog"'), 'Contains accessible modal dialog');
 assert(html.includes('script src="js/main.js" defer'), 'Includes deferred JavaScript execution');
 
 // 3. CSS Checks
-console.log('\n3. Verifying CSS Custom Properties & Responsiveness:');
+console.log('\n3. Verifying CSS Custom Properties:');
 const css = fs.readFileSync(path.join(__dirname, '..', 'css/styles.css'), 'utf8');
 
 assert(css.includes(':root'), 'Contains CSS custom properties (:root)');
 assert(css.includes('[data-theme="dark"]'), 'Contains dark theme overrides');
 assert(css.includes('*, *::before, *::after'), 'Contains box-sizing reset');
-assert(css.includes('@media'), 'Contains responsive media queries');
 assert(css.includes('min-width: 360px'), 'Contains popup minimum width constraint');
 
 // 4. JavaScript Checks

@@ -9,7 +9,7 @@ This template functions seamlessly both as a **standalone web application** and 
 ## ⚡ Key Highlights
 
 - **Ultra-Fast & Minimal Footprint:** Zero external framework dependencies or heavy JavaScript runtime overhead.
-- **Universal Browser Compatibility:** Works out of the box in Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Opera, and mobile browsers.
+- **Universal Browser Compatibility:** Works out of the box in Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, and Extension Popups.
 - **Manifest V3 Extension Support:** Fully configured `manifest.json` with CSP compliance, local icon sets, and popup responsiveness.
 - **Dual Preference Persistence:** Uses `chrome.storage.local` in extension environments with automatic fallback to `localStorage` in web contexts.
 - **Light & Dark Theme Switcher:** Smooth theme switching supporting manual toggling and system preference auto-detection (`prefers-color-scheme`).

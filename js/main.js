@@ -42,19 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 2. Mobile Navigation Toggle
-    const navToggle = document.getElementById('nav-toggle');
-    const primaryNav = document.getElementById('primary-navigation');
-
-    if (navToggle && primaryNav) {
-        navToggle.addEventListener('click', () => {
-            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-            navToggle.setAttribute('aria-expanded', !isExpanded);
-            primaryNav.classList.toggle('active');
-        });
-    }
-
-    // 3. Learning Modules Tab Switcher
+    // 2. Learning Modules Tab Switcher
     const tabList = document.querySelector('.tab-list');
     if (tabList) {
         tabList.addEventListener('click', (e) => {
@@ -82,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Modal Dialog Handlers
+    // 3. Modal Dialog Handlers
     const backdrop = document.getElementById('modal-backdrop');
     const openBtns = [document.getElementById('open-modal-btn'), document.getElementById('hero-modal-btn')];
     const closeBtns = [document.getElementById('close-modal-btn'), document.getElementById('modal-cancel-btn')];
