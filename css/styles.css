@@ -113,12 +113,18 @@ html {
     -webkit-text-size-adjust: 100%; /* Prevent iOS text size adjust after orientation change */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-width: 380px;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 body {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     min-height: 100vh;
+    max-width: 100%;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
     text-rendering: optimizeLegibility;

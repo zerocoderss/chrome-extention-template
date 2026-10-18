@@ -11,25 +11,54 @@ document.addEventListener('DOMContentLoaded', () => {
         const themeToggleBtn = document.getElementById('theme-toggle');
         if (!themeToggleBtn) return;
 
-        // Retrieve stored theme or fall back to system user preference
-        const getPreferredTheme = () => {
-            const savedTheme = localStorage.getItem('theme');
-            if (savedTheme) {
-                return savedTheme;
-            }
-            return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+        // Helper to set item in chrome.storage or localStorage
+        const saveStorage = (key, val) => {
+            try {
+                if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+                    chrome.storage.local.set({ [key]: val });
+                }
+            } catch (e) { /* ignore */ }
+            try {
+                localStorage.setItem(key, val);
+            } catch (e) { /* ignore */ }
         };
 
         const applyTheme = (theme) => {
             document.documentElement.setAttribute('data-theme', theme);
-            localStorage.setItem('theme', theme);
+            saveStorage('theme', theme);
+        };
+
+        // Retrieve stored theme with chrome.storage async fallback support
+        const getPreferredTheme = (callback) => {
+            if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+                chrome.storage.local.get(['theme'], (result) => {
+                    if (result && result.theme) {
+                        callback(result.theme);
+                    } else {
+                        const savedTheme = localStorage.getItem('theme');
+                        if (savedTheme) {
+                            callback(savedTheme);
+                        } else {
+                            const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                            callback(systemDark ? 'dark' : 'light');
+                        }
+                    }
+                });
+            } else {
+                const savedTheme = localStorage.getItem('theme');
+                if (savedTheme) {
+                    callback(savedTheme);
+                } else {
+                    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    callback(systemDark ? 'dark' : 'light');
+                }
+            }
         };
 
         // Initialize theme on start
-        const currentTheme = getPreferredTheme();
-        applyTheme(currentTheme);
+        getPreferredTheme((theme) => {
+            applyTheme(theme);
+        });
 
         // Toggle theme on button click
         themeToggleBtn.addEventListener('click', () => {
