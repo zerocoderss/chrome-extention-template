@@ -1,126 +1,71 @@
-# Modern Cross-Browser Web Starter & Browser Extension Boilerplate ⚡
+# WebLab Starter — Alpine.js Universal Browser & Extension Template
 
-An optimized, lightweight, framework-agnostic web starter template and **Manifest V3 Browser Extension** boilerplate engineered for maximum performance, accessibility (A11y), cross-browser compatibility, and educational mastery.
-
----
-
-## 🌟 Key Highlights
-
-- **🧩 Dual Capability:** Works out-of-the-box as a **standalone web application** AND a fully functional **Manifest V3 Browser Extension** (Chrome, Firefox, Edge, Safari).
-- **🌐 Broad Cross-Browser Support:** Formatted and tested for seamless operation on Google Chrome, Mozilla Firefox, Apple Safari (macOS & iOS), Microsoft Edge, and Android mobile browsers.
-- **⚡ High Performance & Zero Dependencies:** Pure HTML5, CSS3, and modern Vanilla JavaScript (ES6+). Zero heavy NPM frameworks or runtime render penalties.
-- **🎨 Dark & Light Theme System:** Dynamic CSS custom properties supporting system default auto-detection (`prefers-color-scheme`) with dual `chrome.storage.local` and `localStorage` fallback persistence.
-- **♿ Accessibility (WCAG 2.1 AA Compliant):** Full keyboard navigation support, skip-to-content links, visible focus outlines, and screen-reader optimized ARIA roles.
-- **📱 Responsive & Extension Popup Ready:** Flexible layout designed to adapt effortlessly to browser popup windows (min 380px) and full-screen browser tabs.
-- **🎓 Interactive Educational Features:** Built-in tabbed learning modules, interactive self-test quiz widget, modal architecture dialog, and live code copy utility.
+A modern, attractive, reactive starter template powered by **Alpine.js (CSP Build)**. Designed for building high-performance web applications and **Manifest V3 Browser Extensions** for Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, and Extension Popups.
 
 ---
 
-## 📁 Repository Structure
+## ⚡ Key Features
 
-```text
+- **Alpine.js Reactive Engine (CSP Build):** Declarative reactivity (`x-data`, `x-show`, `x-model`, `x-for`) using Alpine's CSP build without `eval()` or dynamic code evaluation, strictly complying with Manifest V3 policies.
+- **Glassmorphism Visual UI:** Beautiful CSS backdrop filters, glass cards, smooth color transitions, and responsive dark mode.
+- **Interactive Feature Search:** Real-time client-side search filter powered by Alpine computed properties.
+- **Universal Browser Support:** Fully compatible with Chrome, Firefox, Safari, Edge, and browser extension popup viewports.
+- **Dual Preference Persistence:** Synchronizes dark/light theme state with `chrome.storage.local` in extension mode and `localStorage` in web mode.
+- **Accessibility (A11y):** Keyboard navigable tabs, modal dialogs, `[x-cloak]` flicker prevention, visible focus indicators, and semantic markup.
+
+---
+
+## 📂 Project Structure
+
+```
 .
-├── manifest.json       # Manifest V3 configuration for Chrome, Firefox, Edge & Safari
-├── index.html          # Extension popup & standalone HTML5 document
+├── manifest.json          # Manifest V3 extension configuration
+├── index.html             # HTML5 document with Alpine.js reactive directives
 ├── css/
-│   └── styles.css      # CSS Custom Properties, extension popup reset, grid & components
+│   └── styles.css         # Glassmorphic UI styles, CSS variables, dark mode
 ├── js/
-│   └── main.js         # Vanilla JS modules (chrome.storage, Theme manager, Quiz, Modal, Tabs)
-├── icons/              # Extension toolbar icons (16px, 48px, 128px PNG)
+│   ├── alpine-csp.min.js  # Official Alpine.js CSP engine (No unsafe-eval)
+│   └── main.js            # Alpine appState component & theme storage sync
+├── icons/                 # Extension toolbar icons (16px, 48px, 128px)
 │   ├── icon16.png
 │   ├── icon48.png
 │   └── icon128.png
 ├── test/
-│   └── verify-template.js # Automated Node.js verification test suite
-└── README.md           # Documentation, browser extension store publishing guide & tutorial
+│   └── verify-template.js # Automated verification test suite
+└── README.md              # Project documentation & publishing guide
 ```
 
 ---
 
-## 💻 Technical Capabilities & Best Practices
+## 🚀 Local Quickstart
 
-### 1. Manifest V3 Extension Standard
-- **Manifest V3 Compliant:** Configured with modern `manifest_version: 3`, action popup entry (`index.html`), and declarative `permissions` (`storage`).
-- **Strict Content Security Policy (CSP):** Enforces `"extension_pages": "script-src 'self'; object-src 'self';"` ensuring approval on strict Web Extension stores.
-
-### 2. Dual Storage Engine
-- **Cross-Browser State Persistence:** `js/main.js` automatically uses `chrome.storage.local` inside extension environments and gracefully falls back to standard `localStorage` when loaded as a website.
-
-### 3. Responsive Popup & Fullscreen Layout
-- **Fluid Layout:** Optimized with `min-width: 380px` and responsive auto-scaling for extension popup viewports as well as widescreen monitor displays.
-
----
-
-## 🌐 Browser Compatibility Matrix
-
-| Environment / Browser | Supported Versions | Extension Manifest | Notes |
-| :--- | :--- | :--- | :--- |
-| **Google Chrome** | Chrome 88+ | Manifest V3 | Full action popup, `chrome.storage` support |
-| **Mozilla Firefox** | Firefox 109+ | Manifest V3 | Standard WebExtension API compliant |
-| **Microsoft Edge** | Edge 88+ | Manifest V3 | Chromium extension architecture |
-| **Apple Safari** | Safari 15.4+ / iOS 15+ | Manifest V3 | Safari Web Extension converter compatible |
-| **Standalone Web** | All Modern Browsers | N/A | Pure static web page support |
-
----
-
-## 🛒 Testing & Publishing to Browser Extension Stores
-
-### 1. Local Developer Installation (Unpacked Extension)
-
-#### **Google Chrome / Microsoft Edge / Brave**
-1. Open browser and navigate to `chrome://extensions` (or `edge://extensions`).
-2. Toggle **Developer mode** on in the top right corner.
-3. Click **Load unpacked**.
-4. Select the project root directory containing `manifest.json`.
-
-#### **Mozilla Firefox**
-1. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on...**.
-3. Select `manifest.json` from the project folder.
-
----
-
-### 2. Store Submission & Packaging Guide
-
-#### **A. Chrome Web Store**
-1. Zip the repository root files (`manifest.json`, `index.html`, `css/`, `js/`, `icons/`):
-   ```bash
-   zip -r extension.zip manifest.json index.html css/ js/ icons/
-   ```
-2. Register at the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole).
-3. Click **Add new item** and upload `extension.zip`.
-4. Fill in store listing metadata, screenshots, and privacy policy, then submit for review.
-
-#### **B. Mozilla Add-ons (AMO)**
-1. Sign in to the [Mozilla Add-on Developer Hub](https://addons.mozilla.org/developers/).
-2. Click **Submit a New Add-on**.
-3. Upload `extension.zip`. AMO will automatically validate `manifest.json` and CSP compliance.
-4. Complete listing description and submit for sign-off.
-
-#### **C. Microsoft Edge Add-ons**
-1. Register at the [Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge).
-2. Create a new extension submission and upload `extension.zip`.
-3. Provide store listing details and submit for certification.
-
-#### **D. Apple Safari Web Extensions**
-1. Convert the extension using Xcode command line tools on macOS:
-   ```bash
-   xcrun safari-web-extension-converter . --project-name "WebLabStarter"
-   ```
-2. Build and run the generated Xcode project to test in Safari.
-3. Submit through the [Apple Developer Program / App Store Connect](https://developer.apple.com/custom-context/extensions/).
-
----
-
-## 🧪 Automated Testing
-
-Verify template integrity and extension readiness using the included Node.js test script:
+Open `index.html` directly in any web browser.
 
 ```bash
+# Execute automated test suite
 node test/verify-template.js
 ```
 
 ---
 
+## 🛒 Publishing to Browser Extension Stores
+
+### 1. Google Chrome Web Store & Microsoft Edge Add-ons
+1. Zip the repository contents (ensure `manifest.json`, `index.html`, `css/`, `js/`, and `icons/` are at the zip root).
+2. Upload the zip package to the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) or [Edge Partner Center](https://partner.microsoft.com/dashboard/microsoftedge).
+
+### 2. Mozilla Firefox Add-ons (AMO)
+1. Zip the template folder.
+2. Submit to the [Firefox Add-on Developer Hub](https://addons.mozilla.org/developers/).
+
+### 3. Apple Safari (macOS & iOS)
+Convert to a native Xcode project using:
+```bash
+xcrun safari-web-extension-converter /path/to/template-folder
+```
+
+---
+
 ## 📄 License
-Open source and available under the MIT License for learning, personal, and commercial extension projects.
+
+Open-source under the MIT License.
